@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
-import puppeteer, { type PDFOptions } from 'puppeteer';
+import * as puppeteer from 'puppeteer';
 
 import { config, PaperFormat } from '@document-generator/config';
 
@@ -11,7 +11,7 @@ const PATHS = {
   PDF_OUTPUT: path.join(__dirname, '..', 'out', 'out.pdf'),
 };
 
-const PAPER_FORMAT: { [format in PaperFormat]: PDFOptions } = {
+const PAPER_FORMAT: { [format in PaperFormat]: puppeteer.PDFOptions } = {
   [PaperFormat.A4]: {
     format: 'a4',
   },
@@ -20,7 +20,7 @@ const PAPER_FORMAT: { [format in PaperFormat]: PDFOptions } = {
   },
 };
 
-const browser = await puppeteer.launch({ headless: true });
+const browser = await puppeteer.launch();
 const page = await browser.newPage();
 await page.goto('http://localhost:3000', { waitUntil: 'networkidle0' });
 
