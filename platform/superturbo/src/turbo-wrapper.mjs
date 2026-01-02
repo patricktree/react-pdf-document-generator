@@ -22,11 +22,13 @@ if (!commandLineArguments.some((arg) => arg.startsWith('--concurrency'))) {
 spawn('turbo', commandLineArguments, {
   cwd: process.cwd(),
   stdio: 'inherit',
+  // eslint-disable-next-line n/no-process-env
   env: process.env,
   // set shell to true for windows (https://stackoverflow.com/a/54515183)
   shell: process.platform === 'win32',
 }).on('exit', (code) => {
   if (code !== null) {
-    process.exitCode = code;
+    // eslint-disable-next-line n/no-process-exit
+    process.exit(code);
   }
 });

@@ -1,9 +1,6 @@
-const baseEslintConfig = require('@document-generator/config-eslint/eslint-ecma.cjs');
-
 module.exports = {
-  ...baseEslintConfig,
+  extends: ['@document-generator/eslint-config/eslint-ecma.cjs'],
   parserOptions: {
-    ...baseEslintConfig.parserOptions,
     tsconfigRootDir: __dirname,
   },
 };

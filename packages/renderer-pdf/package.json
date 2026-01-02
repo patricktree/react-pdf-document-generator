@@ -7,16 +7,19 @@
     "#pkg/*": "./dist/*"
   },
   "scripts": {
-    "build": "pnpm run build:compile",
-    "build:compile": "tsc -p ./tsconfig.project.json",
+    "build": "superturbo run turbo:build",
+    "build:compile": "tsc --build ./tsconfig.json",
     "create:pdf": "node ./dist/index.js",
-    "dev": "tsc -p ./tsconfig.project.json -w --preserveWatchOutput",
+    "dev": "tsc --build ./tsconfig.json -w --preserveWatchOutput",
     "postinstall": "puppeteer browsers install chrome",
-    "lint": "pnpm run lint:file .",
+    "lint": "superturbo run turbo:lint",
     "lint:file": "eslint --max-warnings 0",
-    "lint:fix": "pnpm run lint --fix",
+    "lint:fix": "superturbo run turbo:lint:fix",
     "nuke": "pnpm run nuke:artifacts && del-cli --dot=true node_modules",
-    "nuke:artifacts": "del-cli --dot=true dist \"*.tsbuildinfo\""
+    "nuke:artifacts": "del-cli --dot=true dist \"*.tsbuildinfo\"",
+    "turbo:build": "pnpm run build:compile",
+    "turbo:lint": "pnpm run lint:file .",
+    "turbo:lint:fix": "pnpm run lint:file . --fix"
   },
   "dependencies": {
     "@document-generator/config": "workspace:*",

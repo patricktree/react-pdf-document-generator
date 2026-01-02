@@ -2,57 +2,36 @@
   "name": "document-generator",
   "private": true,
   "scripts": {
-    "build": "superturbo build",
-    "create-pnpm-patch-via-ts-patch": "pnpm --package=\"@pkerschbaum/pkg-management@1.1.1\" dlx create-pnpm-patch-via-ts-patch --typescript-version=5.3.3",
+    "build": "superturbo run turbo:build",
     "create:pdf": "pnpm --filter=renderer-pdf run create:pdf",
     "dev": "pnpm run --parallel dev",
     "format": "prettier --write --ignore-unknown .",
-    "lint": "superturbo lint",
-    "lint:fix": "superturbo lint:fix",
+    "lint": "superturbo run turbo:lint",
+    "lint:fix": "superturbo run turbo:lint:fix",
     "nuke": "pnpm --parallel run nuke && pnpm run nuke:artifacts && pnpm run nuke:compute-cache && pnpm run nuke:node-modules",
     "nuke:artifacts": "pnpm --parallel run nuke:artifacts",
     "nuke:compute-cache": "del-cli --dot=true \"*/**/.turbo\"",
     "nuke:node-modules": "del-cli --dot=true \"**/node_modules\"",
-    "prepare": "node --eval \"process.exit(process.env.CI === 'true' ? 0 : -1)\" || (husky install && pnpm exec add-all-tsconfigs-as-project-references --monorepo-path=.)"
+    "prepare": "node --eval \"process.exit(process.env.CI === 'true' ? 0 : -1)\" || (husky && pnpm exec add-all-tsconfigs-as-project-references --monorepo-path=. --tsconfig-filename=\"tsconfig.json\")"
   },
   "devDependencies": {
-    "@document-generator/config-eslint": "workspace:*",
+    "@document-generator/config-prettier": "workspace:*",
+    "@document-generator/config-turbo": "workspace:*",
     "@document-generator/config-typescript": "workspace:*",
+    "@document-generator/eslint-config": "workspace:*",
     "@document-generator/superturbo": "workspace:*",
-    "@next/eslint-plugin-next": "^14.0.4",
-    "@pkerschbaum/pkg-management": "^1.2.1",
-    "@typescript-eslint/eslint-plugin": "^6.18.1",
-    "@typescript-eslint/parser": "^6.18.1",
+    "@patricktree/pkg-management": "^2.1.0",
     "cross-env": "^7.0.3",
     "del-cli": "^5.1.0",
-    "eslint": "^8.56.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-code-import-patterns": "^3.0.1",
-    "eslint-plugin-eslint-comments": "^3.2.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-jsdoc": "^48.0.2",
-    "eslint-plugin-jsx-a11y": "^6.8.0",
-    "eslint-plugin-n": "^16.6.2",
-    "eslint-plugin-only-warn": "^1.1.0",
-    "eslint-plugin-react": "^7.33.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-regexp": "^2.2.0",
-    "eslint-plugin-unicorn": "^50.0.1",
-    "husky": "^8.0.3",
-    "prettier": "^3.2.2",
-    "prettier-plugin-packagejson": "^2.4.9",
-    "turbo": "^1.11.3",
-    "typescript": "^5.3.3",
-    "typescript-transform-paths": "^3.4.6"
+    "eslint": "^8.57.1",
+    "husky": "^9.1.5",
+    "prettier": "^3.3.3",
+    "prettier-plugin-packagejson": "^2.5.2",
+    "turbo": "^2.7.2",
+    "typescript": "~5.9.3"
   },
-  "packageManager": "pnpm@8.9.2",
+  "packageManager": "pnpm@10.26.2",
   "engines": {
-    "npm": "0.0.0",
-    "pnpm": "8.9.2"
-  },
-  "pnpm": {
-    "patchedDependencies": {
-      "typescript@5.3.3": "patches/typescript@5.3.3.patch"
-    }
+    "pnpm": "10.26.2"
   }
 }
