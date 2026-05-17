@@ -20,7 +20,7 @@
     "turbo:lint:fix": "pnpm run lint:js:file . --fix"
   },
   "devDependencies": {
-    "@types/node": "^20.11.0"
+    "@types/node": "^24"
   },
   "peerDependencies": {
     "turbo": "^2.7.2"

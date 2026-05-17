@@ -26,10 +26,10 @@
     "puppeteer": "^24.27.0"
   },
   "devDependencies": {
-    "@types/node": "^20.11.0",
+    "@types/node": "^24",
     "nodemon": "^3.0.2"
   },
   "engines": {
-    "node": "^20.20.1"
+    "node": "^24.15.0"
   }
 }
