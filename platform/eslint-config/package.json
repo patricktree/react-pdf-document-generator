@@ -18,7 +18,7 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-regexp": "^2.6.0",
     "eslint-plugin-unicorn": "^55.0.0",
-    "typescript": "~5.9.3"
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "eslint-config-next": "^13"

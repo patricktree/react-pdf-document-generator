@@ -27,7 +27,9 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "nodemon": "^3.0.2"
+    "@typescript/native": "catalog:",
+    "nodemon": "^3.0.2",
+    "typescript": "catalog:"
   },
   "engines": {
     "node": "^24.15.0"

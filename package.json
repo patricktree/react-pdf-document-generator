@@ -21,6 +21,7 @@
     "@document-generator/eslint-config": "workspace:*",
     "@document-generator/superturbo": "workspace:*",
     "@patricktree/pkg-management": "^2.1.0",
+    "@typescript/native": "catalog:",
     "cross-env": "^7.0.3",
     "del-cli": "^5.1.0",
     "eslint": "^8.57.1",
@@ -28,7 +29,7 @@
     "prettier": "^3.3.3",
     "prettier-plugin-packagejson": "^2.5.2",
     "turbo": "^2.7.2",
-    "typescript": "~5.9.3"
+    "typescript": "catalog:"
   },
   "packageManager": "pnpm@11.1.0",
   "devEngines": {
