@@ -7,26 +7,31 @@
     "#pkg/*": "./dist/*"
   },
   "scripts": {
-    "build": "pnpm run build:compile",
-    "build:compile": "tsc -p ./tsconfig.project.json",
+    "build": "turbo run turbo:build",
+    "build:compile": "tsc --build ./tsconfig.json",
+    "clean": "del-cli --dot=true \"dist\" \"*.tsbuildinfo\"",
     "create:pdf": "node ./dist/index.js",
-    "dev": "tsc -p ./tsconfig.project.json -w --preserveWatchOutput",
+    "dev": "tsc --build ./tsconfig.json -w --preserveWatchOutput",
+    "lint": "turbo run turbo:lint",
+    "lint:fix": "turbo run turbo:lint:fix",
     "postinstall": "puppeteer browsers install chrome",
-    "lint": "pnpm run lint:file .",
-    "lint:file": "eslint --max-warnings 0",
-    "lint:fix": "pnpm run lint --fix",
-    "nuke": "pnpm run nuke:artifacts && del-cli --dot=true node_modules",
-    "nuke:artifacts": "del-cli --dot=true dist \"*.tsbuildinfo\""
+    "turbo:build": "pnpm run build:compile",
+    "turbo:lint": "oxlint --type-aware --max-warnings 0 .",
+    "turbo:lint:fix": "pnpm run turbo:lint --fix"
   },
   "dependencies": {
     "@document-generator/config": "workspace:*",
-    "puppeteer": "^24.9.0"
+    "puppeteer": "^24.27.0"
   },
   "devDependencies": {
-    "@types/node": "^20.11.0",
-    "nodemon": "^3.0.2"
+    "@patricktree-stack/config-oxlint": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:"
   },
   "engines": {
-    "node": "^20.11.0"
+    "node": "^24.15.0"
   }
 }

@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "pnpm run build:compile",
-    "build:compile": "tsc -p ./tsconfig.project.json",
+    "build": "turbo run turbo:build",
+    "build:compile": "tsc --build ./tsconfig.json",
+    "clean": "del-cli --dot=true \"dist\" \"*.tsbuildinfo\"",
     "dev": "next dev",
-    "lint": "pnpm run lint:file .",
-    "lint:file": "eslint --max-warnings 0",
-    "lint:fix": "pnpm run lint --fix",
-    "nuke": "pnpm run nuke:artifacts && del-cli --dot=true node_modules",
-    "nuke:artifacts": "del-cli --dot=true dist \"*.tsbuildinfo\""
+    "lint": "turbo run turbo:lint",
+    "lint:fix": "turbo run turbo:lint:fix",
+    "turbo:build": "pnpm run build:compile",
+    "turbo:lint": "oxlint --type-aware --max-warnings 0 .",
+    "turbo:lint:fix": "pnpm run turbo:lint --fix"
   },
   "dependencies": {
     "@document-generator/config": "workspace:*",
@@ -19,12 +20,15 @@
     "next": "^14.0.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-is": "^18.2.0",
     "styled-components": "6.1.8"
   },
   "devDependencies": {
-    "@next/env": "^14.0.4",
+    "@patricktree-stack/config-oxlint": "workspace:*",
     "@types/react": "^18.2.47",
-    "@types/react-dom": "^18.2.18"
+    "@types/react-dom": "^18.2.18",
+    "@typescript/native": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:"
   }
 }

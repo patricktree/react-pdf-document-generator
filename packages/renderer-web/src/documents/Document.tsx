@@ -1,32 +1,32 @@
-'use client';
+"use client";
 
-import dayjs from 'dayjs';
-import type React from 'react';
-import { styled } from 'styled-components';
+import dayjs from "dayjs";
+import type React from "react";
+import { styled } from "styled-components";
 
-import { GlobalStyles } from '#pkg/documents/Document.global-style';
-import { formatter } from '#pkg/formatter';
+import { GlobalStyles } from "#pkg/documents/Document.global-style";
+import { formatter } from "#pkg/formatter";
 
 const invoiceData = {
   year: 2021,
   nr: 1,
-  location: 'invoice-location',
+  location: "invoice-location",
   date: dayjs(),
   supplier: {
-    name: 'supplier-name',
-    street: 'supplier-street',
-    zipCode: 'supplier-zipcode',
-    city: 'supplier-city',
-    uid: 'supplier-uid',
-    iban: 'DE00 1111 0000 1111 0000 11',
-    bic: 'NTSBDEB1XXX',
+    name: "supplier-name",
+    street: "supplier-street",
+    zipCode: "supplier-zipcode",
+    city: "supplier-city",
+    uid: "supplier-uid",
+    iban: "DE00 1111 0000 1111 0000 11",
+    bic: "NTSBDEB1XXX",
   },
   recipient: {
-    name: 'recipient-name',
-    street: 'recipient-street',
-    zipCode: 'recipient-zipcode',
-    city: 'recipient-city',
-    uid: 'recipient-uid',
+    name: "recipient-name",
+    street: "recipient-street",
+    zipCode: "recipient-zipcode",
+    city: "recipient-city",
+    uid: "recipient-uid",
   },
   items: [
     {
@@ -89,11 +89,11 @@ export const Document: React.FC = () => {
 
       <InvoiceHeading>
         <span>
-          Rechnung Nr. {invoiceData.year}-{`${invoiceData.nr}`.padStart(2, '0')}
+          Rechnung Nr. {invoiceData.year}-{`${invoiceData.nr}`.padStart(2, "0")}
         </span>
 
         <span>
-          {invoiceData.location}, am {dayjs().format('D. MMMM YYYY')}
+          {invoiceData.location}, am {dayjs().format("D. MMMM YYYY")}
         </span>
       </InvoiceHeading>
 
@@ -116,7 +116,7 @@ export const Document: React.FC = () => {
                 <InvoiceRecordsTd>{item.description}</InvoiceRecordsTd>
                 <InvoiceRecordsTd>
                   {formatter.number(item.price, {
-                    format: 'currency',
+                    format: "currency",
                     countOfDecimals: 0,
                   })}
                 </InvoiceRecordsTd>
@@ -125,7 +125,7 @@ export const Document: React.FC = () => {
                 </InvoiceRecordsTd>
                 <InvoiceRecordsTd>
                   {formatter.number(item.price * item.amount, {
-                    format: 'currency',
+                    format: "currency",
                   })}
                 </InvoiceRecordsTd>
               </InvoiceRecordsRow>
@@ -135,7 +135,7 @@ export const Document: React.FC = () => {
               <InvoiceRecordsTd colSpan={2} />
               <InvoiceRecordsTd colSpan={2}>Netto</InvoiceRecordsTd>
               <InvoiceRecordsTd colSpan={1}>
-                {formatter.number(nettoSum, { format: 'currency' })}
+                {formatter.number(nettoSum, { format: "currency" })}
               </InvoiceRecordsTd>
             </InvoiceRecordsSubtotalsRow>
 
@@ -143,7 +143,7 @@ export const Document: React.FC = () => {
               <InvoiceRecordsTd colSpan={2} />
               <InvoiceRecordsTd colSpan={2}>20% USt.</InvoiceRecordsTd>
               <InvoiceRecordsTd colSpan={1}>
-                {formatter.number(ust, { format: 'currency' })}
+                {formatter.number(ust, { format: "currency" })}
               </InvoiceRecordsTd>
             </InvoiceRecordsSubtotalsRow>
 
@@ -151,7 +151,7 @@ export const Document: React.FC = () => {
               <InvoiceRecordsTd colSpan={2} />
               <InvoiceRecordsTd colSpan={2}>Endsumme inkl. USt.</InvoiceRecordsTd>
               <InvoiceRecordsTd colSpan={1}>
-                {formatter.number(bruttoSum, { format: 'currency' })}
+                {formatter.number(bruttoSum, { format: "currency" })}
               </InvoiceRecordsTd>
             </InvoiceRecordsTotalsRow>
           </tbody>

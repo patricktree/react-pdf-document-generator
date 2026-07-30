@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { createGlobalStyle } from 'styled-components';
+import { createGlobalStyle } from "styled-components";
 
 export const ResetStyles = createGlobalStyle`
   /* taken from https://www.joshwcomeau.com/css/custom-css-reset/ */

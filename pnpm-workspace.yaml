@@ -1,3 +1,48 @@
 packages:
-  - 'packages/*'
-  - 'platform/*'
+  - packages/*
+  - platform/*
+  - .patricktree-stack/tooling/config-oxfmt
+  - .patricktree-stack/tooling/config-oxlint
+  - .patricktree-stack/tooling/config-turbo-typescript
+
+allowBuilds:
+  "@vercel/speed-insights": true
+  puppeteer: true
+  unrs-resolver: true
+
+catalog:
+  "@types/node": ^24
+  "@typescript/native": "npm:typescript@^7.0.2"
+  # oxlint >=1.75 requires the renumbered oxlint-tsgolint 7.x line (it tracks the TypeScript version)
+  oxfmt: ^0.58.0
+  oxlint: ^1.75.0
+  oxlint-tsgolint: ^7.0.2001
+  typescript: "npm:@typescript/typescript6@^6.0.2"
+
+overrides:
+  # `@napi-rs/wasm-runtime@1.2.0` requires `@emnapi/*@^2.0.0-alpha.3`, a line that only has alpha
+  # releases, while the oxc wasm32-wasi bindings that pull it in ship `@emnapi/*@1.x`. Pin the last
+  # self-consistent version. These bindings are never loaded on platforms with native bindings.
+  "@napi-rs/wasm-runtime": 1.1.6
+
+packageExtensions:
+  eslint-plugin-react-you-might-not-need-an-effect@1.0.1:
+    # "eslint-plugin-react-you-might-not-need-an-effect" defines eslint as peer dependency, but that is not required when used by oxlint --> make it optional
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+
+# handle peer dependencies in a strict way
+autoInstallPeers: false
+resolvePeersFromWorkspaceRoot: false
+strictPeerDependencies: true
+dedupePeerDependents: false
+
+# enforce specific Node.js and pnpm version (https://pnpm.io/npmrc#engine-strict)
+engineStrict: true
+
+# disable update notifier (https://pnpm.io/npmrc#update-notifier)
+updateNotifier: false
+
+# workspace-concurrency=0 will use amount of cores of the host to run tasks concurrently (https://pnpm.io/cli/recursive#--workspace-concurrency)
+workspaceConcurrency: 0

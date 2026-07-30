@@ -1,24 +1,21 @@
-name: '🏗️ Build termination letter'
+name: "🏗️ Build termination letter"
 
 run-name: 🏗️ Build termination letter by ${{ format('@{0}', github.actor) }}
 
 on:
   workflow_dispatch:
 
-  # run the workflow every day at 02:00 UTC, https://crontab.guru/#0_2_*_*_*
-  schedule:
-    - cron: '0 2 * * *'
-
 jobs:
   build-termination-letter:
-    name: 'Build termination letter and store PDF as artifact'
+    name: "Build termination letter and store PDF as artifact"
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4.1.2
         with:
-          ref: 'termination-letter'
-      - name: Bootstrap monorepo
-        uses: ./.github/actions/bootstrap-monorepo
+          ref: "termination-letter"
+          submodules: true
+      - name: Bootstrap repository
+        uses: ./.patricktree-stack/.github/actions/bootstrap-repo
       - name: Run codebase build
         run: |
           pnpm run build

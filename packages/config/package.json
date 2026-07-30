@@ -3,10 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "exports": {
-    ".": "./dist/index.js",
-    "./*": "./dist/*.js"
-  },
   "typesVersions": {
     "*": {
       "*": [
@@ -14,14 +10,29 @@
       ]
     }
   },
+  "imports": {
+    "#pkg/*": "./dist/*"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./*": "./dist/*.js"
+  },
   "scripts": {
-    "build": "pnpm run build:compile",
-    "build:compile": "tsc -p ./tsconfig.project.json",
-    "dev": "tsc -p ./tsconfig.project.json -w --preserveWatchOutput",
-    "lint": "pnpm run lint:file .",
-    "lint:file": "eslint --max-warnings 0",
-    "lint:fix": "pnpm run lint --fix",
-    "nuke": "pnpm run nuke:artifacts && del-cli --dot=true node_modules",
-    "nuke:artifacts": "del-cli --dot=true dist \"*.tsbuildinfo\""
+    "build": "turbo run turbo:build",
+    "build:compile": "tsc --build ./tsconfig.json",
+    "clean": "del-cli --dot=true \"dist\" \"*.tsbuildinfo\"",
+    "dev": "tsc --build ./tsconfig.json -w --preserveWatchOutput",
+    "lint": "turbo run turbo:lint",
+    "lint:fix": "turbo run turbo:lint:fix",
+    "turbo:build": "pnpm run build:compile",
+    "turbo:lint": "oxlint --type-aware --max-warnings 0 .",
+    "turbo:lint:fix": "pnpm run turbo:lint --fix"
+  },
+  "devDependencies": {
+    "@patricktree-stack/config-oxlint": "workspace:*",
+    "@typescript/native": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:"
   }
 }
