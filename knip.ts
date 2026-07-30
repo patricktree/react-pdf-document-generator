@@ -7,6 +7,12 @@ const config: KnipConfig = {
     ".patricktree-stack/**",
   ],
   workspaces: {
+    "packages/renderer-web": {
+      /* every document branch renders a different document and therefore uses a different subset of
+         this workspace. Treat all of `src` as entry points, so knip does not report the modules and
+         dependencies that only some branches need. */
+      entry: ["src/**/*.{ts,tsx}"],
+    },
     ".": {
       ignoreDependencies: [
         "husky",
