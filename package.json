@@ -1,37 +1,42 @@
 {
   "name": "document-generator",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "turbo run turbo:build",
     "build:watch": "turbo watch turbo:build",
     "clean": "pnpm run --parallel clean && pnpm exec del-cli --dot=true \"**/node_modules\" \"**/.turbo\"",
     "create:pdf": "pnpm --filter=renderer-pdf run create:pdf",
+    "declutter": "knip",
     "dev": "pnpm run --parallel dev",
-    "format": "prettier --write --ignore-unknown .",
+    "fix": "pnpm run format && pnpm run lint:fix",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
     "lint": "turbo run turbo:lint",
     "lint:fix": "turbo run turbo:lint:fix",
-    "postinstall": "sh ./postinstall.sh"
+    "postinstall": "sh ./postinstall.sh",
+    "validate": "turbo run turbo:build turbo:lint && pnpm run declutter"
   },
   "devDependencies": {
-    "@document-generator/config-prettier": "workspace:*",
     "@document-generator/config-typescript": "workspace:*",
-    "@document-generator/eslint-config": "workspace:*",
+    "@patricktree-stack/config-oxfmt": "workspace:*",
     "@typescript/native": "catalog:",
-    "cross-env": "^7.0.3",
     "del-cli": "^5.1.0",
-    "eslint": "^8.57.1",
+    "eslint-plugin-react-you-might-not-need-an-effect": "^1.0.1",
     "husky": "^9.1.5",
-    "prettier": "^3.3.3",
-    "prettier-plugin-packagejson": "^2.5.2",
-    "turbo": "^2.7.2",
+    "knip": "^6.24.0",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "turbo": "^2.10.3",
     "typescript": "catalog:"
   },
-  "packageManager": "pnpm@11.1.0",
   "devEngines": {
     "runtime": {
       "name": "node",
       "version": "^24.18.0",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@11.1.0"
 }

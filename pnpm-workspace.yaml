@@ -19,6 +19,12 @@ catalog:
   oxlint-tsgolint: ^7.0.2001
   typescript: "npm:@typescript/typescript6@^6.0.2"
 
+overrides:
+  # `@napi-rs/wasm-runtime@1.2.0` requires `@emnapi/*@^2.0.0-alpha.3`, a line that only has alpha
+  # releases, while the oxc wasm32-wasi bindings that pull it in ship `@emnapi/*@1.x`. Pin the last
+  # self-consistent version. These bindings are never loaded on platforms with native bindings.
+  "@napi-rs/wasm-runtime": 1.1.6
+
 packageExtensions:
   eslint-plugin-react-you-might-not-need-an-effect@1.0.1:
     # "eslint-plugin-react-you-might-not-need-an-effect" defines eslint as peer dependency, but that is not required when used by oxlint --> make it optional
