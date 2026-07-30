@@ -18,14 +18,13 @@
     }
   },
   "scripts": {
-    "build": "superturbo run turbo:build",
+    "build": "turbo run turbo:build",
     "build:compile": "tsc --build ./tsconfig.json",
+    "clean": "del-cli --dot=true \"dist\" \"*.tsbuildinfo\"",
     "dev": "tsc --build ./tsconfig.json -w --preserveWatchOutput",
-    "lint": "superturbo run turbo:lint",
+    "lint": "turbo run turbo:lint",
     "lint:file": "eslint --max-warnings 0",
-    "lint:fix": "superturbo run turbo:lint:fix",
-    "nuke": "pnpm run nuke:artifacts && del-cli --dot=true node_modules",
-    "nuke:artifacts": "del-cli --dot=true dist \"*.tsbuildinfo\"",
+    "lint:fix": "turbo run turbo:lint:fix",
     "turbo:build": "pnpm run build:compile",
     "turbo:lint": "pnpm run lint:file .",
     "turbo:lint:fix": "pnpm run lint:file . --fix"

@@ -1,9 +1,16 @@
 {
   "references": [
-    { "path": "./packages/config/tsconfig.json" },
-    { "path": "./packages/renderer-pdf/tsconfig.json" },
-    { "path": "./packages/renderer-web/tsconfig.json" },
-    { "path": "./platform/config-typescript/tsconfig.json" },
-    { "path": "./platform/superturbo/tsconfig.json" }
+    {
+      "path": "./packages/config/tsconfig.json"
+    },
+    {
+      "path": "./packages/renderer-pdf/tsconfig.json"
+    },
+    {
+      "path": "./packages/renderer-web/tsconfig.json"
+    },
+    {
+      "path": "./platform/config-typescript/tsconfig.json"
+    }
   ]
 }
