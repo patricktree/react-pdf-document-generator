@@ -1,8 +1,8 @@
-import { GlobalStyles, ResetStyles } from "#pkg/app/global-styles";
-import { StyledComponentsRegistry } from "#pkg/app/registry";
-
 import type { Viewport } from "next";
 import type React from "react";
+
+import { GlobalStyles, ResetStyles } from "#pkg/app/global-styles";
+import { StyledComponentsRegistry } from "#pkg/app/registry";
 
 type LayoutProps = {
   children: React.ReactNode;
