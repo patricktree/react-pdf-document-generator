@@ -13,8 +13,9 @@ jobs:
       - uses: actions/checkout@v4.1.2
         with:
           ref: 'termination-letter'
-      - name: Bootstrap monorepo
-        uses: ./.github/actions/bootstrap-monorepo
+          submodules: true
+      - name: Bootstrap repository
+        uses: ./.patricktree-stack/.github/actions/bootstrap-repo
       - name: Run codebase build
         run: |
           pnpm run build

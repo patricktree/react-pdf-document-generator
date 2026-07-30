@@ -26,7 +26,7 @@
     "puppeteer": "^24.27.0"
   },
   "devDependencies": {
-    "@types/node": "^24",
+    "@types/node": "catalog:",
     "nodemon": "^3.0.2"
   },
   "engines": {
