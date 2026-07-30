@@ -6,7 +6,6 @@
     "jsx": "preserve",
 
     /* Modules */
-    "baseUrl": ".",
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {

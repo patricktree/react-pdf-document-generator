@@ -1,6 +1,6 @@
-/** @type {import('next').NextConfig} */
+/** @type {import("next").NextConfig} */
 const nextConfig = {
-  distDir: 'dist',
+  distDir: "dist",
   reactStrictMode: true,
 
   compiler: {
@@ -8,12 +8,12 @@ const nextConfig = {
   },
 
   eslint: {
-    dirs: ['.'],
+    dirs: ["."],
     ignoreDuringBuilds: true,
   },
 
   typescript: {
-    tsconfigPath: './tsconfig.next.json',
+    tsconfigPath: "./tsconfig.next.json",
   },
 };
 

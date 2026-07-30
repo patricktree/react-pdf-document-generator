@@ -1,4 +1,4 @@
-name: '🏗️ Build termination letter'
+name: "🏗️ Build termination letter"
 
 run-name: 🏗️ Build termination letter by ${{ format('@{0}', github.actor) }}
 
@@ -7,12 +7,12 @@ on:
 
 jobs:
   build-termination-letter:
-    name: 'Build termination letter and store PDF as artifact'
+    name: "Build termination letter and store PDF as artifact"
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4.1.2
         with:
-          ref: 'termination-letter'
+          ref: "termination-letter"
           submodules: true
       - name: Bootstrap repository
         uses: ./.patricktree-stack/.github/actions/bootstrap-repo

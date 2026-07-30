@@ -1,9 +1,9 @@
 // based on https://nextjs.org/docs/app/building-your-application/styling/css-in-js#styled-components
-'use client';
+"use client";
 
-import { useServerInsertedHTML } from 'next/navigation';
-import React from 'react';
-import { ServerStyleSheet, StyleSheetManager } from 'styled-components';
+import { useServerInsertedHTML } from "next/navigation";
+import React from "react";
+import { ServerStyleSheet, StyleSheetManager } from "styled-components";
 
 type StyledComponentsRegistryProps = {
   children: React.ReactNode;
@@ -22,7 +22,7 @@ export function StyledComponentsRegistry({ children }: StyledComponentsRegistryP
     return <>{styles}</>;
   });
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     return <>{children}</>;
   }
 
