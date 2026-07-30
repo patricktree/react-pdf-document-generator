@@ -12,6 +12,8 @@ const config: KnipConfig = {
          this workspace. Treat all of `src` as entry points, so knip does not report the modules and
          dependencies that only some branches need. */
       entry: ["src/**/*.{ts,tsx}"],
+      /* same reason: the resume needs no date formatting, the invoice and the letters do */
+      ignoreDependencies: ["dayjs", "@pkerschbaum/ts-utils"],
     },
     ".": {
       ignoreDependencies: [
