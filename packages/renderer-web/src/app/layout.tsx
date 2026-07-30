@@ -1,8 +1,8 @@
-import type { Viewport } from 'next';
-import type React from 'react';
+import type { Viewport } from "next";
+import type React from "react";
 
-import { GlobalStyles, ResetStyles } from '#pkg/app/global-styles';
-import { StyledComponentsRegistry } from '#pkg/app/registry';
+import { GlobalStyles, ResetStyles } from "#pkg/app/global-styles";
+import { StyledComponentsRegistry } from "#pkg/app/registry";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -30,6 +30,6 @@ export default function RootLayout({ children }: LayoutProps) {
 }
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
 };

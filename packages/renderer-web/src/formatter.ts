@@ -1,4 +1,4 @@
-import { assertIsUnreachable } from '@pkerschbaum/ts-utils';
+import { assertIsUnreachable } from "@pkerschbaum/ts-utils";
 
 export const formatter = {
   number(
@@ -7,7 +7,7 @@ export const formatter = {
       countOfDecimals?: number;
       withPositiveSign?: boolean;
       stripNegativeSign?: boolean;
-      format?: 'currency' | 'percentage_int' | 'percentage_float';
+      format?: "currency" | "percentage_int" | "percentage_float";
     },
   ): string | undefined {
     if (num === undefined) {
@@ -19,15 +19,15 @@ export const formatter = {
     let countOfDecimals;
     if (options.format !== undefined) {
       switch (options.format) {
-        case 'currency': {
+        case "currency": {
           countOfDecimals = 2;
           break;
         }
-        case 'percentage_int': {
+        case "percentage_int": {
           countOfDecimals = 0;
           break;
         }
-        case 'percentage_float': {
+        case "percentage_float": {
           countOfDecimals = 2;
           break;
         }
@@ -40,11 +40,11 @@ export const formatter = {
       countOfDecimals = options.countOfDecimals;
     }
 
-    const localeString = Math.abs(num).toLocaleString('de-AT', {
+    const localeString = Math.abs(num).toLocaleString("de-AT", {
       minimumFractionDigits: countOfDecimals,
       maximumFractionDigits: countOfDecimals,
-      style: 'currency',
-      currency: 'EUR',
+      style: "currency",
+      currency: "EUR",
     });
     /*
      * style 'currency' and currency 'EUR' must be given to "toLocaleString" in order to have
@@ -55,12 +55,12 @@ export const formatter = {
 
     if (options.format !== undefined) {
       switch (options.format) {
-        case 'currency': {
+        case "currency": {
           result = `€ ${result}`;
           break;
         }
-        case 'percentage_int':
-        case 'percentage_float': {
+        case "percentage_int":
+        case "percentage_float": {
           result = `${result}%`;
           break;
         }

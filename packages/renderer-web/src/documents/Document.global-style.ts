@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { createGlobalStyle } from 'styled-components';
+import { createGlobalStyle } from "styled-components";
 
-import { config, Margin, PaperFormat } from '@document-generator/config';
+import { config, Margin, PaperFormat } from "@document-generator/config";
 
 const PAGE_MARGIN: { [format in Margin]: string } = {
-  [Margin.A4_STANDARD]: '27mm 16mm 27mm 16mm' /* typical A4 margin */,
-  [Margin.A4_NARROW]: '12.7mm',
-  [Margin.US_LETTER_STANDARD]: '0.5in' /* typical US_LETTER margin */,
+  [Margin.A4_STANDARD]: "27mm 16mm 27mm 16mm" /* typical A4 margin */,
+  [Margin.A4_NARROW]: "12.7mm",
+  [Margin.US_LETTER_STANDARD]: "0.5in" /* typical US_LETTER margin */,
 };
 const PAGE_WIDTH: { [format in PaperFormat]: string } = {
-  [PaperFormat.A4]: '21cm' /* width of A4 */,
-  [PaperFormat.US_LETTER]: '8.5in' /* width of US Letter */,
+  [PaperFormat.A4]: "21cm" /* width of A4 */,
+  [PaperFormat.US_LETTER]: "8.5in" /* width of US Letter */,
 };
 
 const activeMargin = PAGE_MARGIN[config.MARGIN];
