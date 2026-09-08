@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - platform/*
+  - .patricktree-stack/tooling/config-wyw-in-js
   - .patricktree-stack/tooling/config-oxfmt
   - .patricktree-stack/tooling/config-oxlint
   - .patricktree-stack/tooling/config-turbo-typescript

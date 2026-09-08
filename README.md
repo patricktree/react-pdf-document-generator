@@ -5,7 +5,7 @@
 - [Setup](#setup)
 - [How to run](#how-to-run)
 
-Create PDF documents/reports using [React](https://github.com/facebook/react) and [styled-components](https://styled-components.com/).
+Create PDF documents/reports using [React](https://github.com/facebook/react) and [Linaria](https://linaria.dev/).
 
 ## Motivation
 

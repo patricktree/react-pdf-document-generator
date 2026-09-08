@@ -1,10 +1,7 @@
-"use client";
-
+import { css } from "@linaria/core";
 import dayjs from "dayjs";
 import type React from "react";
-import { styled } from "styled-components";
 
-import { GlobalStyles } from "#pkg/documents/Document.global-style";
 import { formatter } from "#pkg/formatter";
 
 const invoiceData = {
@@ -56,10 +53,8 @@ export const Document: React.FC = () => {
 
   return (
     <>
-      <GlobalStyles />
-
-      <Header>
-        <SupplierRegion>
+      <div className={headerClassName}>
+        <div className={supplierRegionClassName}>
           <span>{invoiceData.supplier.name}</span>
           <br />
           <span>{invoiceData.supplier.street}</span>
@@ -69,12 +64,12 @@ export const Document: React.FC = () => {
           </span>
           <br />
           <span>UID: {invoiceData.supplier.uid}</span>
-        </SupplierRegion>
-      </Header>
+        </div>
+      </div>
 
-      <Divider />
+      <hr className={dividerClassName} />
 
-      <RecipientRegion>
+      <div className={recipientRegionClassName}>
         <span>{invoiceData.recipient.name}</span>
         <br />
         <span>{invoiceData.recipient.street}</span>
@@ -85,9 +80,9 @@ export const Document: React.FC = () => {
         <br />
         <span>UID: {invoiceData.recipient.uid}</span>
         <br />
-      </RecipientRegion>
+      </div>
 
-      <InvoiceHeading>
+      <div className={invoiceHeadingClassName}>
         <span>
           Rechnung Nr. {invoiceData.year}-{`${invoiceData.nr}`.padStart(2, "0")}
         </span>
@@ -95,119 +90,125 @@ export const Document: React.FC = () => {
         <span>
           {invoiceData.location}, am {dayjs().format("D. MMMM YYYY")}
         </span>
-      </InvoiceHeading>
+      </div>
 
-      <InvoiceRecordsContainer>
-        <InvoiceRecordsTable>
+      <div className={invoiceRecordsContainerClassName}>
+        <table className={invoiceRecordsTableClassName}>
           <thead>
-            <InvoiceRecordsRow>
-              <InvoiceRecordsTd as="th">Pos.</InvoiceRecordsTd>
-              <InvoiceRecordsTd as="th">Beschreibung</InvoiceRecordsTd>
-              <InvoiceRecordsTd as="th">Preis</InvoiceRecordsTd>
-              <InvoiceRecordsTd as="th">Menge</InvoiceRecordsTd>
-              <InvoiceRecordsTd as="th">Betrag</InvoiceRecordsTd>
-            </InvoiceRecordsRow>
+            <tr data-invoice-row="item">
+              <th className={invoiceRecordsTdClassName}>Pos.</th>
+              <th className={invoiceRecordsTdClassName}>Beschreibung</th>
+              <th className={invoiceRecordsTdClassName}>Preis</th>
+              <th className={invoiceRecordsTdClassName}>Menge</th>
+              <th className={invoiceRecordsTdClassName}>Betrag</th>
+            </tr>
           </thead>
 
           <tbody>
             {invoiceData.items.map((item, idx) => (
-              <InvoiceRecordsRow key={idx}>
-                <InvoiceRecordsTd>{idx + 1}</InvoiceRecordsTd>
-                <InvoiceRecordsTd>{item.description}</InvoiceRecordsTd>
-                <InvoiceRecordsTd>
+              <tr data-invoice-row="item" key={idx}>
+                <td className={invoiceRecordsTdClassName}>{idx + 1}</td>
+                <td className={invoiceRecordsTdClassName}>{item.description}</td>
+                <td className={invoiceRecordsTdClassName}>
                   {formatter.number(item.price, {
                     format: "currency",
                     countOfDecimals: 0,
                   })}
-                </InvoiceRecordsTd>
-                <InvoiceRecordsTd>
+                </td>
+                <td className={invoiceRecordsTdClassName}>
                   {formatter.number(item.amount, { countOfDecimals: 2 })}
-                </InvoiceRecordsTd>
-                <InvoiceRecordsTd>
+                </td>
+                <td className={invoiceRecordsTdClassName}>
                   {formatter.number(item.price * item.amount, {
                     format: "currency",
                   })}
-                </InvoiceRecordsTd>
-              </InvoiceRecordsRow>
+                </td>
+              </tr>
             ))}
 
-            <InvoiceRecordsSubtotalsRow>
-              <InvoiceRecordsTd colSpan={2} />
-              <InvoiceRecordsTd colSpan={2}>Netto</InvoiceRecordsTd>
-              <InvoiceRecordsTd colSpan={1}>
+            <tr data-invoice-row="subtotal">
+              <td className={invoiceRecordsTdClassName} colSpan={2} aria-hidden="true" />
+              <td className={invoiceRecordsTdClassName} colSpan={2}>
+                Netto
+              </td>
+              <td className={invoiceRecordsTdClassName} colSpan={1}>
                 {formatter.number(nettoSum, { format: "currency" })}
-              </InvoiceRecordsTd>
-            </InvoiceRecordsSubtotalsRow>
+              </td>
+            </tr>
 
-            <InvoiceRecordsSubtotalsRow>
-              <InvoiceRecordsTd colSpan={2} />
-              <InvoiceRecordsTd colSpan={2}>20% USt.</InvoiceRecordsTd>
-              <InvoiceRecordsTd colSpan={1}>
+            <tr data-invoice-row="subtotal">
+              <td className={invoiceRecordsTdClassName} colSpan={2} aria-hidden="true" />
+              <td className={invoiceRecordsTdClassName} colSpan={2}>
+                20% USt.
+              </td>
+              <td className={invoiceRecordsTdClassName} colSpan={1}>
                 {formatter.number(ust, { format: "currency" })}
-              </InvoiceRecordsTd>
-            </InvoiceRecordsSubtotalsRow>
+              </td>
+            </tr>
 
-            <InvoiceRecordsTotalsRow>
-              <InvoiceRecordsTd colSpan={2} />
-              <InvoiceRecordsTd colSpan={2}>Endsumme inkl. USt.</InvoiceRecordsTd>
-              <InvoiceRecordsTd colSpan={1}>
+            <tr data-invoice-row="total">
+              <td className={invoiceRecordsTdClassName} colSpan={2} aria-hidden="true" />
+              <td className={invoiceRecordsTdClassName} colSpan={2}>
+                Endsumme inkl. USt.
+              </td>
+              <td className={invoiceRecordsTdClassName} colSpan={1}>
                 {formatter.number(bruttoSum, { format: "currency" })}
-              </InvoiceRecordsTd>
-            </InvoiceRecordsTotalsRow>
+              </td>
+            </tr>
           </tbody>
-        </InvoiceRecordsTable>
+        </table>
 
-        <PaymentDetails>
+        <div className={paymentDetailsClassName}>
           <span>IBAN: {invoiceData.supplier.iban}</span>
           <br />
           <span>BIC: {invoiceData.supplier.bic}</span>
           <br />
           <span>Zahlungsziel: 30 Tage nach Rechnungserhalt</span>
           <br />
-        </PaymentDetails>
+        </div>
 
-        <GreetingSection>
+        <div className={greetingSectionClassName}>
           <div>Mit freundlichen Grüßen,</div>
 
           <div>{invoiceData.supplier.name}</div>
-        </GreetingSection>
-      </InvoiceRecordsContainer>
+        </div>
+      </div>
 
-      <SpacerXs />
-      <Divider />
+      <div className={spacerXsClassName} />
+      <hr className={dividerClassName} />
 
-      <SpacerXs />
+      <div className={spacerXsClassName} />
       <div>Anhang: Bestätigung des Kunden</div>
     </>
   );
 };
 
-const Divider = styled.hr`
+const dividerClassName = css`
   width: 100%;
   margin-top: 8px;
   margin-bottom: 8px;
 `;
 
-const SpacerXs = styled.div`
+const spacerXsClassName = css`
   margin-top: var(--spacing-xs);
 `;
 
-const Header = styled.div`
+const headerClassName = css`
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
   text-align: right;
 `;
 
-const SupplierRegion = styled.div`
+const supplierRegionClassName = css`
   text-align: right;
 `;
 
-const RecipientRegion = styled.div`
+const recipientRegionClassName = css`
   margin-top: var(--spacing-sm);
 `;
 
-const InvoiceHeading = styled.div`
+const invoiceHeadingClassName = css`
   margin-top: var(--spacing-sm);
   display: flex;
   justify-content: space-between;
@@ -217,36 +218,33 @@ const InvoiceHeading = styled.div`
   }
 `;
 
-const InvoiceRecordsContainer = styled.div`
+const invoiceRecordsContainerClassName = css`
   margin-top: var(--spacing-xs);
 `;
 
-const InvoiceRecordsTable = styled.table`
+const invoiceRecordsTableClassName = css`
   width: 100%;
 `;
 
-const InvoiceRecordsRow = styled.tr``;
-const InvoiceRecordsSubtotalsRow = styled(InvoiceRecordsRow)``;
-const InvoiceRecordsTotalsRow = styled(InvoiceRecordsRow)``;
-const InvoiceRecordsTd = styled.td`
-  ${InvoiceRecordsRow} > &:last-of-type {
+const invoiceRecordsTdClassName = css`
+  [data-invoice-row] > &:last-of-type {
     text-align: right;
   }
 
-  ${InvoiceRecordsSubtotalsRow} > & {
+  [data-invoice-row="subtotal"] > & {
     border: 0;
   }
 
-  ${InvoiceRecordsSubtotalsRow} > &:nth-of-type(2),
-  ${InvoiceRecordsSubtotalsRow} > &:nth-of-type(3) {
+  [data-invoice-row="subtotal"] > &:nth-of-type(2),
+  [data-invoice-row="subtotal"] > &:nth-of-type(3) {
     text-align: right;
   }
 
-  ${InvoiceRecordsTotalsRow} > &:nth-of-type(1) {
+  [data-invoice-row="total"] > &:nth-of-type(1) {
     border: 0;
   }
-  ${InvoiceRecordsTotalsRow} > &:nth-of-type(2),
-  ${InvoiceRecordsTotalsRow} > &:nth-of-type(3) {
+  [data-invoice-row="total"] > &:nth-of-type(2),
+  [data-invoice-row="total"] > &:nth-of-type(3) {
     border-bottom-width: 0;
     border-left-width: 0;
     border-right-width: 0;
@@ -255,11 +253,11 @@ const InvoiceRecordsTd = styled.td`
   }
 `;
 
-const PaymentDetails = styled.div`
+const paymentDetailsClassName = css`
   margin-top: var(--spacing-xs);
 `;
 
-const GreetingSection = styled.div`
+const greetingSectionClassName = css`
   & > div:nth-of-type(1) {
     margin-top: var(--spacing-sm);
   }

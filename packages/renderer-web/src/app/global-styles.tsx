@@ -1,8 +1,7 @@
-"use client";
+import { css } from "@linaria/core";
 
-import { createGlobalStyle } from "styled-components";
-
-export const ResetStyles = createGlobalStyle`
+export const resetClassName = css`
+ :global() {
   /* taken from https://www.joshwcomeau.com/css/custom-css-reset/ */
 
   /*
@@ -73,10 +72,13 @@ export const ResetStyles = createGlobalStyle`
   #__next {
     isolation: isolate;
   }
+ }
 `;
 
-export const GlobalStyles = createGlobalStyle`
+export const globalClassName = css`
+ :global() {
   *:root {
     font-family: 'Open Sans', sans-serif;
   }
+ }
 `;

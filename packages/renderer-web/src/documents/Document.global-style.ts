@@ -1,6 +1,4 @@
-"use client";
-
-import { createGlobalStyle } from "styled-components";
+import { css } from "@linaria/core";
 
 import { config, Margin, PaperFormat } from "@document-generator/config";
 
@@ -17,7 +15,8 @@ const PAGE_WIDTH: { [format in PaperFormat]: string } = {
 const activeMargin = PAGE_MARGIN[config.MARGIN];
 const activePageWidth = PAGE_WIDTH[config.PAPER_FORMAT];
 
-export const GlobalStyles = createGlobalStyle`
+export const documentClassName = css`
+ :global() {
   *:root {
     --spacing-xs: 16px;
     --spacing-sm: 32px;
@@ -63,4 +62,5 @@ export const GlobalStyles = createGlobalStyle`
   hr {
     border-top: 1px solid black;
   }
+ }
 `;

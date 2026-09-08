@@ -1,8 +1,8 @@
 import type { Viewport } from "next";
 import type React from "react";
 
-import { GlobalStyles, ResetStyles } from "#pkg/app/global-styles";
-import { StyledComponentsRegistry } from "#pkg/app/registry";
+import { globalClassName, resetClassName } from "#pkg/app/global-styles";
+import { documentClassName } from "#pkg/documents/Document.global-style";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -10,7 +10,7 @@ type LayoutProps = {
 
 export default function RootLayout({ children }: LayoutProps) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${resetClassName} ${globalClassName} ${documentClassName}`}>
       <head>
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
@@ -18,13 +18,7 @@ export default function RootLayout({ children }: LayoutProps) {
           rel="stylesheet"
         />
       </head>
-      <body>
-        <StyledComponentsRegistry>
-          <ResetStyles />
-          <GlobalStyles />
-          {children}
-        </StyledComponentsRegistry>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
