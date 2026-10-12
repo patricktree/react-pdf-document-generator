@@ -30,3 +30,6 @@
 **/.vercel
 
 **/*.wyw-in-js.module.css
+
+# next.js
+**/next-env.d.ts

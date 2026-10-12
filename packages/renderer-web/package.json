@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "turbo run turbo:build",
-    "build:compile": "tsc --build ./tsconfig.json",
+    "build:compile": "next typegen && tsc --build ./tsconfig.json",
     "clean": "del-cli --dot=true \"dist\" \"*.tsbuildinfo\"",
     "dev": "next dev",
     "lint": "turbo run turbo:lint",
