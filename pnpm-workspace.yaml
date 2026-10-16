@@ -5,6 +5,8 @@ packages:
   - .patricktree-stack/tooling/config-oxfmt
   - .patricktree-stack/tooling/config-oxlint
   - .patricktree-stack/tooling/config-turbo-typescript
+  - .patricktree-stack/tooling/config-typescript
+  - .patricktree-stack/tooling/mermaid-check
 
 allowBuilds:
   "@vercel/speed-insights": true
