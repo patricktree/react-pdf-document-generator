@@ -8,6 +8,7 @@ packages:
   - .patricktree-stack/tooling/config-typescript
   - .patricktree-stack/tooling/config-vitest
   - .patricktree-stack/tooling/mermaid-check
+  - .patricktree-stack/tooling/submodule-check
 
 allowBuilds:
   "@vercel/speed-insights": true
