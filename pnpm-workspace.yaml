@@ -6,6 +6,7 @@ packages:
   - .patricktree-stack/tooling/config-oxlint
   - .patricktree-stack/tooling/config-turbo-typescript
   - .patricktree-stack/tooling/config-typescript
+  - .patricktree-stack/tooling/config-vitest
   - .patricktree-stack/tooling/mermaid-check
 
 allowBuilds:
@@ -21,6 +22,8 @@ catalog:
   oxlint: ^1.87.0
   oxlint-tsgolint: ^7.0.2004
   typescript: "npm:@typescript/typescript6@^6.0.2"
+  vite: ^8.3.4
+  vitest: ^5.0.3
 
 packageExtensions:
   eslint-plugin-react-you-might-not-need-an-effect@1.0.2:
