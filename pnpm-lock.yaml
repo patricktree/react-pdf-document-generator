@@ -346,9 +346,9 @@ importers:
 
   packages/config:
     devDependencies:
-      '@patricktree-stack/config-oxlint':
+      '@document-generator/config-oxlint':
         specifier: workspace:*
-        version: link:../../.patricktree-stack/tooling/config-oxlint
+        version: link:../../platform/config-oxlint
       '@typescript/native':
         specifier: 'catalog:'
         version: typescript@7.0.2
@@ -371,9 +371,9 @@ importers:
         specifier: ^25.13.0
         version: 25.13.0
     devDependencies:
-      '@patricktree-stack/config-oxlint':
+      '@document-generator/config-oxlint':
         specifier: workspace:*
-        version: link:../../.patricktree-stack/tooling/config-oxlint
+        version: link:../../platform/config-oxlint
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -414,9 +414,9 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
     devDependencies:
-      '@patricktree-stack/config-oxlint':
+      '@document-generator/config-oxlint':
         specifier: workspace:*
-        version: link:../../.patricktree-stack/tooling/config-oxlint
+        version: link:../../platform/config-oxlint
       '@patricktree-stack/config-wyw-in-js':
         specifier: workspace:*
         version: link:../../.patricktree-stack/tooling/config-wyw-in-js
@@ -444,6 +444,18 @@ importers:
       webpack:
         specifier: ^5.111.1
         version: 5.111.1
+
+  platform/config-oxlint:
+    dependencies:
+      '@patricktree-stack/config-oxlint':
+        specifier: workspace:*
+        version: link:../../.patricktree-stack/tooling/config-oxlint
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.87.0(oxlint-tsgolint@7.0.2004)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2004
 
   platform/config-typescript: {}
 
